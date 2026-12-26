@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Bike.css'
 
 const sections = {
@@ -179,6 +180,9 @@ export function Bike() {
 
   return (
     <main className="motorcycle-page">
+      <Link to="/mobility" className="motorcycle-back">
+        ← Zurück zu Mobility
+      </Link>
       <section className="motorcycle-hero">
         <h1>Suzuki SV 650</h1>
 

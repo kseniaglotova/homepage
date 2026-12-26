@@ -53,19 +53,19 @@
   transition: transform 250ms ease;
 }
 
-.bike-png img:first-child {
+.bike-png .bike-side-image {
   transform: scale(1);
 }
 
-.bike-png img:last-child {
+.bike-png .bike-front-image {
   transform: scale(0.8);
 }
 
-.bike-png img:first-child:hover {
+.bike-png .bike-side-image:hover {
   transform: scale(1.05);
 }
 
-.bike-png img:last-child:hover {
+.bike-png .bike-front-image:hover {
   transform: scale(0.85);
 }
 
@@ -108,5 +108,115 @@
 @media (prefers-reduced-motion: reduce) {
   .mobility-track {
     animation: none;
+  }
+}
+
+.mobility-article-header,
+.mobility-article-content {
+  width: min(760px, calc(100% - 48px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.mobility-article-header {
+  margin-bottom: 36px;
+}
+
+.mobility-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  padding: 10px 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.mobility-back:hover {
+  background: var(--surface-muted);
+}
+
+.mobility-article-header h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.mobility-article-header > p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.mobility-article-toc {
+  margin-bottom: 56px;
+  padding: 28px 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.mobility-article-toc h2 {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+}
+
+.mobility-article-toc ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.mobility-article-toc li {
+  padding: 6px 0;
+  color: var(--muted);
+}
+
+.mobility-article-toc a {
+  color: var(--text);
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+
+.mobility-article-section {
+  margin-bottom: 48px;
+  scroll-margin-top: 32px;
+}
+
+.mobility-article-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+
+.mobility-article-section h2 span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.mobility-article-section p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+  .mobility-article-header,
+  .mobility-article-content {
+    width: calc(100% - 36px);
+  }
+
+  .mobility-article-toc {
+    padding: 22px;
   }
 }

@@ -16,9 +16,11 @@ export function Mobility() {
         <h1>Mobility</h1>
       </header>
       <section className="bike-png">
-        <img src="suzuki-sv-seite.png" alt="Suzuki SV 650 von seite"></img>
+        <Link to="/mobility/rides" aria-label="Fahrten und Erlebnisse ansehen">
+          <img className="bike-side-image" src="/suzuki-sv-seite.png" alt="Suzuki SV 650 von der Seite" />
+        </Link>
         <Link to="/bike">
-        <img src="suzuki-sv-vorne.png" alt="Suzuki SV 650 von vorne"></img>
+        <img className="bike-front-image" src="suzuki-sv-vorne.png" alt="Suzuki SV 650 von vorne"></img>
         </Link>
       </section>
       {images.length > 0 && (

@@ -8,7 +8,7 @@ import { Mobility } from './pages/Mobility'
 import { Bike } from './pages/Bike'
 import { DineOut } from './pages/DineOut'
 import { FoodRecipe } from './pages/FoodRecipe'
-
+import { MobilityRides } from './pages/MobilityRides'
 import AdminUpload from './pages/AdminUpload'
 
 
@@ -45,6 +45,7 @@ function App() {
         <Route path="/food/:slug" element={<FoodRecipe />} />
         <Route path="/dine-out" element={<DineOut />} />
         <Route path="/mobility" element={<Mobility />} />
+        <Route path="/mobility/rides" element={<MobilityRides />} />
         <Route path="/notes/food" element={<Navigate to="/food" replace />} />
         <Route path="/notes/rides" element={<Navigate to="/mobility" replace />} />
         <Route path="/notes/:categoryy" element={<Navigate to="/personal" replace />} />
