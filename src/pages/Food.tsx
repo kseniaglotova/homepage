@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
+import { foodRecipes } from '../data/foodRecipes'
+import { Link } from 'react-router-dom'
 import './Food.css'
 
 type FoodImage = {
   url: string
+  pathname?: string
   uploadedAt: string
   type?: 'image' | 'text'
   caption?: string
@@ -44,7 +47,29 @@ export function Food() {
     <main className="food-page">
       <header className="food-header">
         <h1>Food</h1>
+          <p className="notes-intro-small">PERSONAL, PRACTICAL, PROVEN.</p>
+
       </header>
+      <section className="food-recipes">
+        {foodRecipes.map((recipe) => (
+                  
+                  <Link
+          to={`/food/${recipe.slug}`}
+          className="food-recipe-link"
+          key={recipe.slug}
+        >
+          <article className="food-recipe-card">
+            <img
+              className="food-recipe-cover"
+              src={recipe.image}
+              alt={`${recipe.title} Titelbild`}>
+            </img>
+            <h2>{recipe.title}</h2>
+            <p>{recipe.description}</p>
+          </article>
+          </Link>
+        ))}
+      </section>
 
       {error && <p className="food-message" role="alert">{error}</p>}
       {!error && images.length === 0 && (

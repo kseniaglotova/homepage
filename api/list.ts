@@ -47,6 +47,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
 
       return [{
         url: blob.url,
+        pathname: blob.pathname,
         uploadedAt: blob.uploadedAt,
         type: 'image',
         caption: extra?.caption || ''
