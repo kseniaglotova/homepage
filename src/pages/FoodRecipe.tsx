@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { foodRecipes } from '../data/foodRecipes'
+
 
 type FoodImage = {
   url: string
@@ -12,6 +13,21 @@ export function FoodRecipe() {
   const { slug } = useParams()
   const recipe = foodRecipes.find((item) => item.slug === slug)
   const [images, setImages] = useState<FoodImage[]>([])
+
+    const sliderRef = useRef<HTMLDivElement>(null)
+
+  const scrollImages = (direction: -1 | 1) => {
+    const slider = sliderRef.current
+    const track = slider?.querySelector<HTMLElement>('.food-recipe-track')
+    const card = track?.querySelector<HTMLElement>('.food-card')
+    if (!slider || !track || !card) return
+
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
+    slider.scrollBy({
+      left: direction * (card.offsetWidth + gap),
+      behavior: 'smooth',
+    })
+  }
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -86,16 +102,53 @@ export function FoodRecipe() {
         </div>
         </div>
 
-      <section className="food-recipe-gallery" aria-label={`Bilder zum Rezept ${recipe.title}`}>
+            <section
+        className="food-recipe-gallery"
+        aria-label={`Bilder zum Rezept ${recipe.title}`}
+      >
         {error && <p role="alert">{error}</p>}
+
         {!error && images.length === 0 && (
           <p>Noch keine passenden Rezeptbilder gefunden.</p>
         )}
-        {images.map((image) => (
-          <article className="food-card" key={image.pathname || image.url}>
-            <img src={image.url} alt={image.caption || recipe.title} />
-          </article>
-        ))}
+
+        {images.length > 0 && (
+          <div className="food-recipe-carousel">
+            <button
+              className="food-recipe-arrow"
+              type="button"
+              aria-label="Vorherige Rezeptbilder"
+              onClick={() => scrollImages(-1)}
+            >
+              ‹
+            </button>
+
+            <div className="food-recipe-slider" ref={sliderRef}>
+              <div className="food-recipe-track">
+                {images.map((image) => (
+                  <article
+                    className="food-card"
+                    key={image.pathname || image.url}
+                  >
+                    <img
+                      src={image.url}
+                      alt={image.caption || recipe.title}
+                    />
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <button
+              className="food-recipe-arrow"
+              type="button"
+              aria-label="Nächste Rezeptbilder"
+              onClick={() => scrollImages(1)}
+            >
+              ›
+            </button>
+          </div>
+        )}
       </section>
     </main>
   )

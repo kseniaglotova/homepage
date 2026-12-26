@@ -5,15 +5,10 @@
   color: var(--text);
 }
 
-.food-header,
-.food-grid,
-.food-message {
+.food-header {
   width: min(1180px, calc(100% - 64px));
   margin-right: auto;
   margin-left: auto;
-}
-
-.food-header {
   margin-bottom: 30px;
 }
 
@@ -24,16 +19,6 @@
   line-height: 0.9;
 }
 
-.food-message {
-  color: var(--muted);
-}
-
-.food-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
 .food-card {
   min-width: 0;
   overflow: hidden;
@@ -41,104 +26,11 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(23, 43, 64, 0.05);
-  transition: transform 180ms ease;
-}
-.food-card:hover {
-  transform: scale(1.1)
 }
 
-.food-image-button {
-  display: block;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  background: var(--surface-muted);
-  cursor: zoom-in;
-}
-
-.food-image-button img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.food-description {
-  margin: 0;
-  padding: 15px 20px;
-  color: var(--text);
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.food-card-footer {
-  padding: 12px 25px;
-  color: var(--muted);
-  background: var(--surface-muted);
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-}
-
-.food-modal {
-  position: fixed;
-  z-index: 1100;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px;
-  background: rgba(18, 35, 54, 0.9);
-  color: var(--surface);
-}
-
-.food-modal > img {
-  max-width: min(900px, 90vw);
-  max-height: 78vh;
-  object-fit: contain;
-  border-radius: 12px;
-  border: 2px solid var(--line);
-}
-
-.food-modal > p {
-  max-width: min(700px, 90vw);
-  margin: 0;
-  text-align: center;
-  white-space: pre-wrap;
-}
-
-.food-modal-close {
-  position: absolute;
-  top: 16px;
-  right: 24px;
-  border: 0;
-  background: transparent;
-  color: var(--surface);
-  font-size: 2rem;
-  cursor: pointer;
-}
-
-@media (max-width: 700px) {
-  .food-header,
-  .food-grid,
-  .food-message {
+@media (max-width: 600px) {
+  .food-header {
     width: calc(100% - 36px);
-  }
-
-  .food-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 550px) {
-  .food-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
   }
 }
 
@@ -303,35 +195,77 @@
 
 
 .food-recipe-gallery {
+  width: min(1000px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.food-recipe-carousel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.food-recipe-slider {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+.food-recipe-track {
   display: flex;
   gap: 18px;
-  width: min(900px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 8px 4px 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
 }
 
-.food-recipe-gallery .food-card {
+.food-recipe-track .food-card {
   flex: 0 0 min(280px, 80vw);
-  scroll-snap-align: start;
-  transform: none;
 }
 
-.food-recipe-gallery .food-card:hover {
-  transform: none;
-}
-
-.food-recipe-gallery .food-card img {
+.food-recipe-track .food-card img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
+.food-recipe-arrow {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.food-recipe-arrow:hover {
+  background: var(--surface-muted);
+}
+
+.food-recipe-arrow:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .food-recipe-gallery {
-    width: calc(100% - 36px);
+    width: calc(100% - 24px);
+  }
+
+  .food-recipe-carousel {
+    gap: 8px;
+  }
+
+  .food-recipe-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 26px;
   }
 }
 
