@@ -39,7 +39,7 @@ export const foodRecipes: FoodRecipe[] = [
       { src: '/food/teig-schritt3.jpeg', alt: 'Pizza Teig Schritt 3'},
       { src: '/food/teig-schritt4.jpeg', alt: 'Pizza Teig Schritt 4'},
       { src: '/food/teig-schritt5.jpeg', alt: 'Pizza Teig Schritt 5'},
-],
+    ],
   },
   { id: 'belag', 
     title: 'Belag', 
@@ -49,8 +49,22 @@ export const foodRecipes: FoodRecipe[] = [
       {title: '(Essbare) Bestandteile', text: 'Draufmachen, was man will. Gemüse, Fleisch, sonst was. Aufpassen: Je mehr, desto mehr Gewicht auf dem Teig. Gefahr zum Reissen.'},
       {title: 'Käse', text: 'Käse ist wichtig und noch wichtiger die Frage ob über oder unter dem Belag. Ich hab keine Ahnung, mal so mal so.'}
     ],
+    images: [
+      { src: '/food/belag-teil1.jpeg', alt: 'Pizza belegen Teil 1'},
+      { src: '/food/belag-teil2.jpeg', alt: 'Pizza belegen Teil 2'},
+      { src: '/food/belag-teil3.jpeg', alt: 'Pizza belegen Teil 3'},
+      { src: '/food/belag-teil4.jpeg', alt: 'Pizza belegen Teil 4'},
+      { src: '/food/belag-teil5.jpeg', alt: 'Pizza belegen Teil 5'},
+    ],
   },
-  { id: 'backen', title: 'Backen', text: 'Ofen auf volle Leistung stellen und ordentlich vorheizen. Währenddessen Pizza-Beläge vorbereiten und Pizzateig belegen. Dann kommt der anspruchsvolle Teil, die Pizza (ohne dass sie kaputt geht) in den Ofen zu bekommen.' },
+  { 
+    id: 'backen', 
+    title: 'Backen', 
+    text: 'Ofen auf volle Leistung stellen und ordentlich vorheizen. Währenddessen Pizza-Beläge vorbereiten und Pizzateig belegen. Dann kommt der anspruchsvolle Teil, die Pizza (ohne dass sie kaputt geht) in den Ofen zu bekommen.',
+    images: [
+      { src: '/food/backen-1.jpeg', alt: 'Pizza gebacken 1'}
+    ]
+  },
   { id: 'ergebnis', 
     title: 'Resultat', 
     text: 'Pizza aus dem Ofen nehmen und den Anblick der frischgebackenen Pizza genießen. Wenn sie nicht zu schief ist, dann kann man sie noch optional irgendwo posten.',
