@@ -50,9 +50,18 @@ export const foodRecipes: FoodRecipe[] = [
     image: '/bowl--cover.png',
     description: 'Egal ob zum Frühstück oder als Snack zwischen durch, Quark Bowls sind immer peak und werden dauerhaft perfektioniert. Meine Tipps zur Zubereitung und Toppings.',
     sections: [
-  { id: 'basis', title: 'Die Basis', text: 'Bowl-Basis.' },
-  { id: 'zubereitung', title: 'Die Zubereitung', text: 'Zubereitung.' },
-  { id: 'toppings', title: 'Toppings', text: 'Topping-Ideen.' },
+      { id: 'basis', 
+        title: 'Basis', 
+        text: 'Magerquark, Flohsamenschalen, Prise Salz Haferflocken und Proteinpulver (mit gewünschtem Geschmack, z. B. Bueno) in ein Gefäß geben und vermischen. Optional noch Geschmackspulver rein. Zutaten sind fast so künstlich wie eine künstliche Intelligenz. Dafür viel Protein und Ballaststoffe. Carbs für die Energie. Das ganze dann mit Wasser (oder Milch) bis zu einer (flüssigeren) Pampe anmischen und in Kühlschrank stellen. Über Nacht quillt das Ganze auf und wird fester.' 
+      },
+    { id: 'toppings', 
+      title: 'Toppings', 
+      text: 'Nachdem das ganze dann paar Stunden in Ruhe gelassen und wurde ist die Base ready. Danach alles draufmachen, was man will. Ob Früchte, Beeren, Pulver, Kekse', 
+      subsections: [
+        {title: 'Toppingidee', text: 'Auf die Masse etwas schwarzen Backkakao verteilen (sieht so spannend schwarz aus), und dann gefrorene Wildheidelbeeren und frische Heidelbeeren draufmachen. Dann noch etwas 100% schwarze Schokolade. Aussehen lässt sich zeigen und Geschmack lässt sich schmecken'}
+      ]
+    },
+  
 ],
   },
 ]
