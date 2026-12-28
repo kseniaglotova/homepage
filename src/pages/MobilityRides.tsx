@@ -1,17 +1,6 @@
 import { Link } from 'react-router-dom'
+import { bikeSections } from '../data/bikeContent'
 
-const rideSections = [
-  {
-    id: 'fahrt-1',
-    title: 'Fahrt 1',
-    text: 'Hier kommt später die Beschreibung deiner Fahrt hin.',
-  },
-  {
-    id: 'fahrt-2',
-    title: 'Fahrt 2',
-    text: 'Hier kommt später die Beschreibung eines weiteren Erlebnisses hin.',
-  },
-]
 
 export function MobilityRides() {
   return (
@@ -23,7 +12,7 @@ export function MobilityRides() {
 
         <h1>Fahrten &amp; Erlebnisse</h1>
         <p>
-          Meine Fahrten mit der SV 650 und die Erlebnisse unterwegs.
+          Alles rundum meine Moped-Erfahrungen
         </p>
       </header>
 
@@ -31,7 +20,7 @@ export function MobilityRides() {
         <nav className="mobility-article-toc" aria-label="Inhaltsangabe">
           <h2>Inhaltsangabe</h2>
           <ol>
-            {rideSections.map((section) => (
+            {bikeSections.map((section) => (
               <li key={section.id}>
                 <a href={`#${section.id}`}>{section.title}</a>
               </li>
@@ -40,7 +29,7 @@ export function MobilityRides() {
         </nav>
 
         <div>
-          {rideSections.map((section, index) => (
+          {bikeSections.map((section, index) => (
             <section
               className="mobility-article-section"
               id={section.id}
@@ -50,7 +39,30 @@ export function MobilityRides() {
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 {section.title}
               </h2>
-              <p>{section.text}</p>
+              <div className={`mobility-article-body ${section.images?.length ? 'has-images' : ''}`}>
+                <div className="mobility-article-copy">
+                    <p>{section.text}</p>
+                    {section.link && (
+                    <Link to={section.link.to} className="mobility-article-inline-link">
+                        {section.link.label} →
+                    </Link>
+                    )}
+                    {section.subsections?.map((subsection) => (
+                    <div className="mobility-article-subsection" key={subsection.title}>
+                        <h3>{subsection.title}</h3>
+                        <p>{subsection.text}</p>
+                    </div>
+                    ))}
+                </div>
+
+                {section.images && section.images.length > 0 && (
+                    <div className="mobility-article-images">
+                    {section.images.map((image) => (
+                        <img key={image.src} src={image.src} alt={image.alt} />
+                    ))}
+                    </div>
+                )}
+                </div>
             </section>
           ))}
         </div>
