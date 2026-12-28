@@ -1,0 +1,197 @@
+.bike-article-page {
+  min-height: calc(100vh - 70px);
+  padding: 56px 0 80px;
+  background: var(--page-background);
+  color: var(--text);
+}
+
+.bike-article-header,
+.bike-article-content {
+  width: min(760px, calc(100% - 48px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.bike-article-header {
+  margin-bottom: 36px;
+}
+
+.bike-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  padding: 10px 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.bike-back:hover {
+  background: var(--surface-muted);
+}
+
+.bike-article-header h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.bike-article-header > p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.bike-article-toc {
+  margin-bottom: 56px;
+  padding: 28px 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.bike-article-toc h2 {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+}
+
+.bike-article-toc ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.bike-article-toc li {
+  padding: 6px 0;
+  color: var(--muted);
+}
+
+.bike-article-toc a {
+  color: var(--text);
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+
+.bike-article-section {
+  margin-bottom: 48px;
+  scroll-margin-top: 32px;
+}
+
+.bike-article-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+
+.bike-article-section h2 span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.bike-article-section p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.bike-article-body.has-images {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.bike-article-copy {
+  min-width: 0;
+}
+
+.bike-article-images {
+  display: grid;
+  gap: 14px;
+}
+
+.bike-article-images img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.bike-article-subsection {
+  margin-top: 20px;
+}
+
+.bike-article-subsection h3 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.bike-article-subsection p {
+  margin: 0;
+}
+
+.bike-article-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.bike-article-inline-link:hover {
+  background: var(--surface-muted);
+  border-color: var(--text);
+  transform: translateX(3px);
+}
+
+.bike-article-inline-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .bike-article-body.has-images {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bike-article-images {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bike-article-header,
+  .bike-article-content {
+    width: calc(100% - 36px);
+  }
+
+  .bike-article-toc {
+    padding: 22px;
+  }
+}

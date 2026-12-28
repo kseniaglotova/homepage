@@ -1,194 +1,112 @@
-.motorcycle-page {
+.bike-page {
+  min-height: calc(100vh - 70px);
+  padding: 56px 0 80px;
   background: var(--page-background);
   color: var(--text);
 }
 
-.motorcycle-hero {
-  display: flex;
-  justify-content: center;
+.bike-header {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto 0;
 }
 
-.motorcycle-hero h1 {
-  position: absolute;
-   z-index: 0;
-  color: var(--accent);
-  font-size: clamp(3rem, 9vw, 8rem);
-  font-weight: 800;
-  margin-top: -10px;
+.bike-header h1 {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: -0.07em;
+  line-height: 0.9;
 }
 
-.motorcycle-image {
-  z-index: 1;
-  max-height: 300px;
-  margin-top: 50px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.motorcycle-image:hover {
-  transform: scale(1.08);
-}
-
-.motorcycle-image.bike-clicked {
-  animation: bike-reaction 0.7s ease;
-}
-
-@keyframes bike-reaction {
-  0% {
-    transform: translateX(0) rotate(0);
-  }
-
-  25% {
-    transform: translateX(-6px) rotate(-5deg);
-  }
-
-  50% {
-    transform: translateX(6px) rotate(5deg);
-  }
-
-  75% {
-    transform: translateX(-4px) rotate(-3deg);
-  }
-
-  100% {
-    transform: translateX(0) rotate(0);
-  }
-}
-
-.motorcycle-tabs {
+.bike-gallery {
   width: 100%;
+  overflow: hidden;
+}
+
+.bike-track {
   display: flex;
-  justify-content: center;
-  gap: 8px;
+  width: max-content;
+  gap: 18px;
+  animation: bike-scroll 30s linear infinite;
 }
 
-.motorcycle-tabs button {
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  padding: 14px 16px;
-  font: inherit;
-  cursor: pointer;
+.bike-track img {
+  width: 300px;
+  height: 300px;
+  flex: 0 0 300px;
+  border-radius: 14px;
+  object-fit: cover;
 }
 
-.motorcycle-tabs button:hover {
-  color: var(--accent);
+.bike-vehicles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: center;
+  column-gap: 0;
+  width: min(900px, calc(100% - 64px));
+  margin: 0 auto 0
+}
+.bike-vehicles img {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  transition: transform 250ms ease;
 }
 
-.motorcycle-tabs button.active {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
-  font-weight: 700;
+.bike-vehicles .bike-side-image {
+  transform: scale(1);
 }
 
-.motorcycle-content {
-  text-align: center;
+.bike-vehicles .bike-front-image {
+  transform: scale(0.8);
 }
 
-.motorcycle-content h2 {
-  color: var(--accent);
-  font-size: 2.5rem;
+.bike-vehicles .bike-side-image:hover {
+  transform: scale(1.05);
 }
 
+.bike-vehicles .bike-front-image:hover {
+  transform: scale(0.85);
+}
+
+
+@keyframes bike-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-33.333%);
+  }
+}
 
 @media (max-width: 700px) {
-
-.motorcycle-hero h1{
-margin-top: 0
-}
-
-.motorcycle-image{
-    width:50%;
-}
-
-  .motorcycle-tabs {
-    justify-content: flex-start;
-    overflow-x: auto;
+  .bike-header {
+    width: calc(100% - 36px);
   }
 
-  .motorcycle-tabs button {
-    flex: 0 0 auto;
-    padding: 12px 10px;
-    font-size: 0.85rem;
+  .bike-track {
+    gap: 12px;
+  }
+
+  .bike-track img {
+    width: 210px;
+    height: 280px;
+    flex-basis: 210px;
+  }
+  .bike-vehicles {
+    grid-template-columns: 1fr;
+    width: calc(100% - 36px);
+    gap: 12px;
+  }
+
+  .bike-vehicles img {
+    max-height: 380px;
   }
 }
-.section-content {
-  width: min(760px, 100%);
-  margin: 0 auto;
-  text-align: left;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
 
-.section-content p {
-  line-height: 1.7;
-  padding: 0 20px;
-}
-
-.spec-table {
-  width: 100%;
-  border-spacing: 0;
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(23, 43, 64, 0.08);
-  border: 1px solid var(--line);
-  font-size: 14px;
-}
-
-.spec-table thead th {
-  background: var(--deep-blue);
-  color: var(--surface);
-  font-size: 16px;
-  font-weight: 700;
-  padding: 16px 20px;
-  letter-spacing: 0.3px;
-  border-bottom: 3px solid var(--accent);
-}
-
-.spec-table tbody tr:nth-child(odd) {
-  background-color: var(--surface);
-}
-
-.spec-table tbody tr:nth-child(even) {
-  background-color: var(--page-background);
-}
-
-.spec-table tbody tr:hover {
-  background-color: #f1e4e8;
-}
-
-.spec-label {
-  padding: 12px 20px;
-  font-weight: 600;
-  color: var(--muted);
-  width: 35%;
-  border-bottom: 1px solid var(--line);
-}
-
-.spec-value {
-  padding: 12px 20px;
-  font-weight: 500;
-  color: var(--text);
-  border-bottom: 1px solid var(--line);
-}
-
-.motorcycle-back {
-  display: inline-flex;
-  align-items: center;
-  margin: 24px 0 0 clamp(18px, 5vw, 64px);
-  padding: 10px 16px;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  text-decoration: none;
-  transition: background-color 150ms ease;
-}
-
-.motorcycle-back:hover {
-  background: var(--surface-muted);
-}
-
-.motorcycle-back:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  .bike-track {
+    animation: none;
+  }
 }

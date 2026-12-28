@@ -6,8 +6,8 @@ import { Dashboard } from './Dashboard'
 
 const noteCategories = [
   {
-    id: 'mobility',
-    title: 'Mobility',
+    id: 'bike',
+    title: 'Bike',
     image: '/suzuki-sv-seite.png',
   },
   {

@@ -4,11 +4,11 @@ import { HomePage } from './pages/HomePage'
 import { Personal } from './pages/Personal'
 import './App.css'
 import { Food } from './pages/Food'
-import { Mobility } from './pages/Mobility'
 import { Bike } from './pages/Bike'
+import { SV650 } from './pages/SV650'
 import { DineOut } from './pages/DineOut'
 import { FoodRecipe } from './pages/FoodRecipe'
-import { MobilityRides } from './pages/MobilityRides'
+import { BikeContent } from './pages/BikeContent'
 import AdminUpload from './pages/AdminUpload'
 
 
@@ -44,12 +44,13 @@ function App() {
         <Route path="/food" element={<Food />} />
         <Route path="/food/:slug" element={<FoodRecipe />} />
         <Route path="/dine-out" element={<DineOut />} />
-        <Route path="/mobility" element={<Mobility />} />
-        <Route path="/mobility/rides" element={<MobilityRides />} />
-        <Route path="/notes/food" element={<Navigate to="/food" replace />} />
-        <Route path="/notes/rides" element={<Navigate to="/mobility" replace />} />
-        <Route path="/notes/:categoryy" element={<Navigate to="/personal" replace />} />
         <Route path="/bike" element={<Bike />} />
+        <Route path="/bike/rides" element={<BikeContent />} />
+        <Route path="/bike/sv650" element={<SV650 />} />
+        <Route path="/mobility" element={<Navigate to="/bike" replace />} />
+        <Route path="/notes/food" element={<Navigate to="/food" replace />} />
+        <Route path="/notes/rides" element={<Navigate to="/bike" replace />} />
+        <Route path="/notes/:categoryy" element={<Navigate to="/personal" replace />} />
         <Route path="/admin" element={<AdminUpload />} />
       </Routes>
 

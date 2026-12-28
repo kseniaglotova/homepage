@@ -106,7 +106,7 @@ export default function AdminUpload() {
           }} style={{ padding: '10px', fontSize: '16px' }}>
             <option value="food">Food</option>
             <option value="dineout">DineOut</option>
-            <option value="mobility">Mobility</option>
+            <option value="mobility">Bike</option>
             <option value="dashboard">Dashboard(Blog)</option>
           </select>
         </label>

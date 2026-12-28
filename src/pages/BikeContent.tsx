@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
-import { bikeSections } from '../data/bikeContent'
+import { bikeRideSections } from '../data/bikeRides'
+import './BikeContent.css'
 
 
-export function MobilityRides() {
+export function BikeContent() {
   return (
-    <main className="mobility-page mobility-article-page">
-      <header className="mobility-article-header">
-        <Link to="/mobility" className="mobility-back">
-          ← Zurück zu Mobility
+    <main className="bike-article-page">
+      <header className="bike-article-header">
+        <Link to="/bike" className="bike-back">
+          ← Zurück zu Bike
         </Link>
 
         <h1>Fahrten &amp; Erlebnisse</h1>
@@ -16,11 +17,11 @@ export function MobilityRides() {
         </p>
       </header>
 
-      <div className="mobility-article-content">
-        <nav className="mobility-article-toc" aria-label="Inhaltsangabe">
+      <div className="bike-article-content">
+        <nav className="bike-article-toc" aria-label="Inhaltsangabe">
           <h2>Inhaltsangabe</h2>
           <ol>
-            {bikeSections.map((section) => (
+            {bikeRideSections.map((section) => (
               <li key={section.id}>
                 <a href={`#${section.id}`}>{section.title}</a>
               </li>
@@ -29,9 +30,9 @@ export function MobilityRides() {
         </nav>
 
         <div>
-          {bikeSections.map((section, index) => (
+          {bikeRideSections.map((section, index) => (
             <section
-              className="mobility-article-section"
+              className="bike-article-section"
               id={section.id}
               key={section.id}
             >
@@ -39,16 +40,16 @@ export function MobilityRides() {
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 {section.title}
               </h2>
-              <div className={`mobility-article-body ${section.images?.length ? 'has-images' : ''}`}>
-                <div className="mobility-article-copy">
+              <div className={`bike-article-body ${section.images?.length ? 'has-images' : ''}`}>
+                <div className="bike-article-copy">
                     <p>{section.text}</p>
                     {section.link && (
-                    <Link to={section.link.to} className="mobility-article-inline-link">
+                    <Link to={section.link.to} className="bike-article-inline-link">
                         {section.link.label} →
                     </Link>
                     )}
                     {section.subsections?.map((subsection) => (
-                    <div className="mobility-article-subsection" key={subsection.title}>
+                    <div className="bike-article-subsection" key={subsection.title}>
                         <h3>{subsection.title}</h3>
                         <p>{subsection.text}</p>
                     </div>
@@ -56,7 +57,7 @@ export function MobilityRides() {
                 </div>
 
                 {section.images && section.images.length > 0 && (
-                    <div className="mobility-article-images">
+                    <div className="bike-article-images">
                     {section.images.map((image) => (
                         <img key={image.src} src={image.src} alt={image.alt} />
                     ))}
