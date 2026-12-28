@@ -1,14 +1,47 @@
-export const foodRecipes = [
+type FoodRecipe = {
+  slug: string
+  title: string
+  image: string
+  description: string
+  sections: {
+    id: string
+    title: string
+    text: string
+    image?: string
+    imageAlt?: string
+    subsections?: { title: string; text: string }[]
+  }[]
+}
+
+export const foodRecipes: FoodRecipe[] = [
   {
     slug: 'pizza',
     title: 'Pizza',
     image: '/pizza--cover.png',
     description: 'Durch viele Pizza-Versuche und den daraus entstandenen Erkenntnissen, gehts hier darum, was ich ausprobiert und gelernt habe. Bestimmt nicht perfekt, aber lecker lecker lecker.',
-   sections: [
-  { id: 'teig', title: 'Der Teig', text: 'Platzhalter für die Erklärung zum Teig.' },
-  { id: 'sosse', title: 'Die Soße', text: 'Platzhalter für die Erklärung zur Soße.' },
-  { id: 'belag', title: 'Der Belag', text: 'Platzhalter für die Erklärung zum Belag.' },
-  { id: 'backen', title: 'Backen', text: 'Platzhalter für die Erklärung zum Backen.' },
+   
+  sections: [
+  { id: 'teig', 
+    title: 'Teig', 
+    text: 'So wie ich mein Teig mache. Der, der nicht reißt. Meistens.', 
+    subsections: [
+      { title: 'Vorteig', text: 'Hefe, ein Löffel Honig, warmes Wasser und Mehl zu einer klebrigen Masse verrühren. 1 Stunde stehen lassen, bis es blubbert. Dann in den Kühlschrank, über Nacht.' },
+      { title: 'Hauptteig', text: 'Salz in warmem Wasser auflösen und in die kalte Masse geben. Mehl dazu, bis man den Teig kneten kann, leicht klebrig ist das Ziel (nicht zu trocken). 2–3 Minuten kneten, Kugel formen, abdecken.' },
+      { title: 'Dehnen und Falten', text: 'Nach 30 Minuten das erste Mal dehnen und falten, danach im Abstand von 1 Stunde.'},
+      { title: 'Hinweis Temperatur', text: 'An warmen Orten geht der Teig schneller und besser auf. Ziel ist es den Teig immer um das doppelte wachsen zu lassen.'},
+    ], 
+  },
+  { id: 'belag', 
+    title: 'Belag', 
+    text: 'Nachdem der Teig ready ist, kommt es zum nächsten Teil, der Belag. Dabei gibts keine Grenzen. Je mehr man drauf macht, desto größer ist der Berg.',
+    subsections: [
+      {title: 'Sauce', text: 'Passierte Tomaten, bisschen salzen, dann mixen, fertig'},
+      {title: '(Essbare) Bestandteile', text: 'Draufmachen, was man will. Gemüse, Fleisch, sonst was. Aufpassen: Je mehr, desto mehr Gewicht auf dem Teig. Gefahr zum Reissen.'},
+      {title: 'Käse', text: 'Käse ist wichtig und noch wichtiger die Frage ob über oder unter dem Belag. Ich hab keine Ahnung, mal so mal so.'}
+    ],
+  },
+  { id: 'backen', title: 'Backen', text: 'Ofen auf volle Leistung stellen und ordentlich vorheizen. Währenddessen Pizza-Beläge vorbereiten und Pizzateig belegen. Dann kommt der anspruchsvolle Teil, die Pizza (ohne dass sie kaputt geht) in den Ofen zu bekommen.' },
+  { id: 'ergebnis', title: 'Resultat', text: 'Pizza aus dem Ofen nehmen und den Anblick der frischgebackenen Pizza genießen. Wenn sie nicht zu schief ist, dann kann man sie noch optional irgendwo posten.', image: '/food/pizza-test.jpg', imageAlt: 'fertigePi'}
 ],
   },
   {

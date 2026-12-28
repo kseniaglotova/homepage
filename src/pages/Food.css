@@ -294,3 +294,43 @@
   outline: 2px solid var(--text);
   outline-offset: 4px;
 }
+
+.food-recipe-step-body.has-image {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.food-recipe-step-body img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .food-recipe-step-body.has-image {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.food-recipe-subsection {
+  margin-top: 20px;
+}
+
+.food-recipe-subsection h3 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.food-recipe-subsection p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
