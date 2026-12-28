@@ -1,3 +1,7 @@
+type ProcessImage = {
+  src: string
+  alt: string
+}
 type FoodRecipe = {
   slug: string
   title: string
@@ -7,8 +11,7 @@ type FoodRecipe = {
     id: string
     title: string
     text: string
-    image?: string
-    imageAlt?: string
+    images?: ProcessImage[]
     subsections?: { title: string; text: string }[]
   }[]
 }
@@ -30,6 +33,13 @@ export const foodRecipes: FoodRecipe[] = [
       { title: 'Dehnen und Falten', text: 'Nach 30 Minuten das erste Mal dehnen und falten, danach im Abstand von 1 Stunde.'},
       { title: 'Hinweis Temperatur', text: 'An warmen Orten geht der Teig schneller und besser auf. Ziel ist es den Teig immer um das doppelte wachsen zu lassen.'},
     ], 
+    images: [
+      { src: '/food/teig-schritt1.jpeg', alt: 'Pizza Teig Schritt 1'},
+      { src: '/food/teig-schritt2.jpeg', alt: 'Pizza Teig Schritt 2'},
+      { src: '/food/teig-schritt3.jpeg', alt: 'Pizza Teig Schritt 3'},
+      { src: '/food/teig-schritt4.jpeg', alt: 'Pizza Teig Schritt 4'},
+      { src: '/food/teig-schritt5.jpeg', alt: 'Pizza Teig Schritt 5'},
+],
   },
   { id: 'belag', 
     title: 'Belag', 
@@ -41,8 +51,12 @@ export const foodRecipes: FoodRecipe[] = [
     ],
   },
   { id: 'backen', title: 'Backen', text: 'Ofen auf volle Leistung stellen und ordentlich vorheizen. Währenddessen Pizza-Beläge vorbereiten und Pizzateig belegen. Dann kommt der anspruchsvolle Teil, die Pizza (ohne dass sie kaputt geht) in den Ofen zu bekommen.' },
-  { id: 'ergebnis', title: 'Resultat', text: 'Pizza aus dem Ofen nehmen und den Anblick der frischgebackenen Pizza genießen. Wenn sie nicht zu schief ist, dann kann man sie noch optional irgendwo posten.', image: '/food/pizza-test.jpg', imageAlt: 'fertigePi'}
-],
+  { id: 'ergebnis', 
+    title: 'Resultat', 
+    text: 'Pizza aus dem Ofen nehmen und den Anblick der frischgebackenen Pizza genießen. Wenn sie nicht zu schief ist, dann kann man sie noch optional irgendwo posten.',
+    images: [{ src: '/food/pizza-test.jpg', alt: 'fertigePizza'}],
+  },
+  ],
   },
   {
     slug: 'bowl',

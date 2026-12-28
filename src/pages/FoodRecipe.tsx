@@ -96,24 +96,26 @@ export function FoodRecipe() {
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 {section.title}
                 </h2>
-                <div className={`food-recipe-step-body ${section.image ? 'has-image' : ''}`}>
+                    <div className={`food-recipe-step-body ${section.images?.length ? 'has-images' : ''}`}>
                     <div className="food-recipe-step-copy">
                         <p>{section.text}</p>
 
                         {section.subsections?.map((subsection) => (
-                            <div className="food-recipe-subsection" key={subsection.title}>
+                        <div className="food-recipe-subsection" key={subsection.title}>
                             <h3>{subsection.title}</h3>
                             <p>{subsection.text}</p>
-                            </div>
+                        </div>
+                        ))}
+                    </div>
+
+                    {section.images && section.images.length > 0 && (
+                        <div className="food-recipe-step-images">
+                        {section.images.map((image) => (
+                            <img key={image.src} src={image.src} alt={image.alt} />
                         ))}
                         </div>
-                    {section.image && (
-                        <img
-                        src={section.image}
-                        alt={section.imageAlt || section.title}
-                        />
                     )}
-                </div>
+                    </div>
             </section>
             ))}
         </div>
